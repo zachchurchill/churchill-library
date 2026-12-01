@@ -37,3 +37,13 @@
 /app/assets/builds/*
 !/app/assets/builds/.keep
 .byebug_history
+
+# Terraform working directories, local plans/state, and deployment inputs.
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.backend.hcl
+*.tfvars
+!*.tfvars.example
+crash.log

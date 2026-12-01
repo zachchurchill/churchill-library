@@ -1,0 +1,7 @@
+# Use an existing private, versioned S3 state bucket with tightly scoped IAM.
+# Bootstrap and application roots MUST use different keys.
+bucket       = "YOUR-TERRAFORM-STATE-BUCKET"
+key          = "churchill/production/application.tfstate"
+region       = "us-east-1"
+encrypt      = true
+use_lockfile = true

@@ -1,0 +1,10 @@
+region                = "us-east-1"
+environment           = "production"
+web_image_uri         = "123456789012.dkr.ecr.us-east-1.amazonaws.com/churchill-production@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+maintenance_image_uri = "123456789012.dkr.ecr.us-east-1.amazonaws.com/churchill-production@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+app_secret_arn        = "arn:aws:secretsmanager:us-east-1:123456789012:secret:churchill-production/application-abcdef"
+database_min_acu      = 0.5
+database_max_acu      = 2
+# domain_name    = "churchill-library.com"
+# hosted_zone_id = "Z0123456789EXAMPLE"
+# alarm_topic_arn = "arn:aws:sns:us-east-1:123456789012:operations"
