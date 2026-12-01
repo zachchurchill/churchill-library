@@ -13,6 +13,8 @@ gem "sqlite3", "~> 1.4"
 
 # Use postegresql as the database for production
 gem "pg"
+gem "aws-sdk-secretsmanager", "~> 1"
+gem "aws_lambda_ric", "~> 3.0", require: false
 
 # Use neighbor for building similarity search for embeddings
 gem "neighbor"

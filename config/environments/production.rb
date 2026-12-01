@@ -50,6 +50,11 @@ Rails.application.configure do
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
   config.force_ssl = true
+  config.assume_ssl = ENV["AWS_LAMBDA_FUNCTION_NAME"].present?
+  config.public_file_server.enabled = ENV["RAILS_SERVE_STATIC_FILES"] == "true"
+  # Lambda may freeze as soon as a response returns. CRUD-only deployments
+  # disable embeddings, and enabled jobs must finish during the request.
+  config.active_job.queue_adapter = :inline if ENV["AWS_LAMBDA_FUNCTION_NAME"].present?
 
   # Log to STDOUT by default
   config.logger = ActiveSupport::Logger.new(STDOUT)
