@@ -95,7 +95,7 @@ TLS/login/CRUD behavior and backup recovery before cutover.
 
 1. Authenticate with a short-lived AWS SSO/deployment role. Choose one account,
    environment and region; ECR, secrets, Lambda and RDS must match. Verify Aurora
-   PostgreSQL 16.6 (or a newer compatible 16.x release) and `db.serverless` are
+   PostgreSQL 16.15 (or a newer compatible 16.x release) and `db.serverless` are
    offered in that region. Request Lambda concurrency quota if necessary: the
    functions reserve six concurrent executions and AWS normally requires 100
    remaining unreserved. This can exceed a new account's initial quota.
@@ -172,3 +172,6 @@ References: [Aurora auto-pause](https://docs.aws.amazon.com/AmazonRDS/latest/Aur
 [Lambda VPC networking](https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html),
 [Terraform provider mocking](https://developer.hashicorp.com/terraform/language/tests/mocking),
 [Moto](https://docs.getmoto.org/en/latest/docs/server_mode.html).
+The engine default is based on the current
+[Aurora PostgreSQL release calendar](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html);
+recheck availability in the target region before deployment.

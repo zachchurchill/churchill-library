@@ -52,8 +52,12 @@ variable "database_max_acu" {
 }
 variable "database_engine_version" {
   type        = string
-  default     = "16.6"
+  default     = "16.15"
   description = "Aurora PostgreSQL version supporting auto-pause and pgvector; verify regional availability before apply."
+  validation {
+    condition     = can(regex("^16\\.[0-9]+$", var.database_engine_version))
+    error_message = "Use a supported Aurora PostgreSQL 16.x minor version matching the parameter group."
+  }
 }
 variable "deletion_protection" {
   type    = bool
