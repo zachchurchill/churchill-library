@@ -1,0 +1,56 @@
+name: Infrastructure and runtime validation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_version: 1.17.2
+      - run: terraform fmt -check -recursive infra
+      - name: Validate and test without AWS credentials
+        run: |
+          for root in infra infra/bootstrap; do
+            terraform -chdir="$root" init -backend=false -input=false -lockfile=readonly
+            terraform -chdir="$root" validate
+            terraform -chdir="$root" test
+          done
+      - name: Exercise AWS APIs against Moto
+        run: |
+          python -m venv /tmp/moto
+          /tmp/moto/bin/pip install -r infra/requirements-test.txt
+          /tmp/moto/bin/moto_server -H 127.0.0.1 -p 5005 > /tmp/moto.log 2>&1 &
+          moto_pid=$!
+          trap 'kill "$moto_pid"' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5005/ > /dev/null; then break; fi
+            sleep 1
+          done
+          terraform -chdir=infra/bootstrap test -test-directory=emulator-tests
+  runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Build Lambda targets and test image
+        run: |
+          docker build --platform linux/amd64 --target web -f infra/Dockerfile -t churchill-web:test .
+          docker build --platform linux/amd64 --target maintenance -f infra/Dockerfile -t churchill-maintenance:test .
+          docker build --platform linux/amd64 --target test -f infra/Dockerfile -t churchill-test:test .
+      - name: Start local PostgreSQL and run tests serially
+        run: |
+          docker compose up -d test
+          for attempt in $(seq 1 30); do
+            if docker compose exec -T test pg_isready -U zach; then break; fi
+            sleep 1
+          done
+          docker run --rm --network host -e RAILS_ENV=test -e PARALLEL_WORKERS=1 churchill-test:test bin/rails db:prepare
+          docker run --rm --network host -e RAILS_ENV=test -e PARALLEL_WORKERS=1 churchill-test:test bin/rails test
+          docker run --rm churchill-test:test bundle exec ruby infra/runtime/bootstrap_test.rb
+      - if: always()
+        run: docker compose down

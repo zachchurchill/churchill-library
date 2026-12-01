@@ -4,9 +4,9 @@ Ruby on Rails application for the Churchill Library.
 
 ## Hosting
 
-This application is hosted using Heroku and available at
-[https://library.churchill.com](https://library.zachurchill.com/)
-.
+AWS deployment configuration, local infrastructure tests, and the deployment
+runbook live in [infra/README.md](infra/README.md). Terraform does not deploy
+anything as part of CI validation.
 
 ## Database Design
 
