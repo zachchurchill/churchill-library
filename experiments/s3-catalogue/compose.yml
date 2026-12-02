@@ -1,0 +1,69 @@
+services:
+  s3:
+    image: motoserver/moto:5.1.18
+    ports: ["127.0.0.1:5005:5000"]
+    environment:
+      MOTO_DISABLE_GLOBAL_CORS: "true"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/')"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catalogue
+      POSTGRES_PASSWORD: catalogue
+      POSTGRES_DB: catalogue
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catalogue -d catalogue"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+  identity:
+    build: .
+    command: ["node", "--import", "tsx", "src/local-issuer.ts"]
+    environment:
+      LOCAL_AUTH: "true"
+      LOCAL_BIND_HOST: "0.0.0.0"
+      IDENTITY_PORT: "4001"
+      AUTH_ISSUER: "http://localhost:4001"
+      AUTH_CLIENT_ID: "catalogue-local"
+      LOCAL_ADMIN_USERNAME: "admin"
+      LOCAL_ADMIN_PASSWORD: "catalogue-local-only"
+    ports: ["127.0.0.1:4001:4001"]
+  seed:
+    build: .
+    command: ["node", "--import", "tsx", "scripts/seed.ts"]
+    environment: &store-environment
+      CATALOG_STORE: "${CATALOG_STORE:-s3}"
+      S3_ENDPOINT: "http://s3:5000"
+      S3_BUCKET: churchill-local
+      S3_KEY: catalogue.json
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      DATABASE_URL: "postgres://catalogue:catalogue@postgres:5432/catalogue"
+    depends_on:
+      s3: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+  app:
+    build: .
+    environment:
+      <<: *store-environment
+      LOCAL_AUTH: "true"
+      LOCAL_BIND_HOST: "0.0.0.0"
+      PORT: "3000"
+      AUTH_ISSUER: "http://localhost:4001"
+      AUTH_JWKS_URL: "http://identity:4001/.well-known/jwks.json"
+      AUTH_CLIENT_ID: "catalogue-local"
+      AUTH_SCOPE: "catalogue/write"
+      AUTH_ADMIN_GROUP: "catalogue-admin"
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      seed: { condition: service_completed_successfully }
+      identity: { condition: service_started }
+volumes:
+  postgres-data:

@@ -1,0 +1,120 @@
+name: S3 catalogue experiment
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: experiments/s3-catalogue
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: catalogue
+          POSTGRES_PASSWORD: catalogue
+          POSTGRES_DB: catalogue
+        ports: ["55432:5432"]
+        options: --health-cmd "pg_isready -U catalogue -d catalogue" --health-interval 3s --health-timeout 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: experiments/s3-catalogue/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm test
+      - name: Start local S3 emulator
+        run: |
+          python -m venv /tmp/catalogue-moto
+          /tmp/catalogue-moto/bin/pip install 'moto[server]==5.1.18'
+          /tmp/catalogue-moto/bin/moto_server -H 127.0.0.1 -p 5005 > /tmp/catalogue-moto.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5005/ >/dev/null; then break; fi
+            sleep 1
+          done
+      - run: npm run test:integration
+      - name: Seed and start local application and identity provider
+        env:
+          CATALOG_STORE: s3
+          S3_ENDPOINT: http://127.0.0.1:5005
+          S3_BUCKET: churchill-local
+          AWS_REGION: us-east-1
+          AWS_ACCESS_KEY_ID: test
+          AWS_SECRET_ACCESS_KEY: test
+          LOCAL_AUTH: 'true'
+          AUTH_ISSUER: http://localhost:4001
+          AUTH_CLIENT_ID: catalogue-local
+        run: |
+          npm run seed
+          node --import tsx src/local-issuer.ts > /tmp/catalogue-identity.log 2>&1 &
+          node --import tsx src/server.ts > /tmp/catalogue-app.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/catalogue.json >/dev/null && curl -fsS http://localhost:4001/.well-known/jwks.json >/dev/null; then break; fi
+            sleep 1
+          done
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          E2E_BASE_URL: http://localhost:3000
+      - name: Terraform validation and mocked infrastructure tests
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_version: 1.17.2
+      - name: Check infrastructure without AWS credentials
+        working-directory: .
+        run: |
+          terraform fmt -check -recursive infra/s3-catalogue
+          terraform -chdir=infra/s3-catalogue init -backend=false -input=false -lockfile=readonly
+          terraform -chdir=infra/s3-catalogue validate
+          terraform -chdir=infra/s3-catalogue test
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          cat /tmp/catalogue-app.log /tmp/catalogue-identity.log 2>/dev/null || true
+  rails-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4
+        with:
+          ruby-version: 3.3.4
+          bundler-cache: true
+      - name: Verify existing Rails application serially
+        run: |
+          docker compose up -d test
+          for attempt in $(seq 1 30); do
+            if docker compose exec -T test pg_isready -U zach; then break; fi
+            sleep 1
+          done
+          RAILS_ENV=test bin/rails db:prepare
+          PARALLEL_WORKERS=1 bin/rails test
+      - if: always()
+        run: docker compose down
+  compose-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - run: make experiment-up
+      - working-directory: experiments/s3-catalogue
+        run: npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - working-directory: experiments/s3-catalogue
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/catalogue.json >/dev/null && curl -fsS http://localhost:4001/.well-known/jwks.json >/dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:e2e
+      - if: failure()
+        run: docker compose -p churchill-s3-experiment -f experiments/s3-catalogue/compose.yml logs --tail=100
+      - if: always()
+        run: make experiment-down
