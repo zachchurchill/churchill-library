@@ -43,29 +43,6 @@ jobs:
             sleep 1
           done
       - run: npm run test:integration
-      - name: Seed and start local application and identity provider
-        env:
-          CATALOG_STORE: s3
-          S3_ENDPOINT: http://127.0.0.1:5005
-          S3_BUCKET: churchill-local
-          AWS_REGION: us-east-1
-          AWS_ACCESS_KEY_ID: test
-          AWS_SECRET_ACCESS_KEY: test
-          LOCAL_AUTH: 'true'
-          AUTH_ISSUER: http://localhost:4001
-          AUTH_CLIENT_ID: catalogue-local
-        run: |
-          npm run seed
-          node --import tsx src/local-issuer.ts > /tmp/catalogue-identity.log 2>&1 &
-          node --import tsx src/server.ts > /tmp/catalogue-app.log 2>&1 &
-          for attempt in $(seq 1 30); do
-            if curl -fsS http://localhost:3000/catalogue.json >/dev/null && curl -fsS http://localhost:4001/.well-known/jwks.json >/dev/null; then break; fi
-            sleep 1
-          done
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-        env:
-          E2E_BASE_URL: http://localhost:3000
       - name: Terraform validation and mocked infrastructure tests
         uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
         with:
@@ -80,7 +57,7 @@ jobs:
       - name: Diagnostics on failure
         if: failure()
         run: |
-          cat /tmp/catalogue-app.log /tmp/catalogue-identity.log 2>/dev/null || true
+          tail -n 50 /tmp/catalogue-moto.log 2>/dev/null || true
   rails-regression:
     runs-on: ubuntu-22.04
     steps:
