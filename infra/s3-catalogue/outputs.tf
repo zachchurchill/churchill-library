@@ -1,0 +1,10 @@
+output "site_url" { value = local.origin }
+output "api_url" { value = aws_apigatewayv2_api.admin.api_endpoint }
+output "assets_bucket" { value = aws_s3_bucket.assets.id }
+output "catalogue_bucket" { value = aws_s3_bucket.catalogue.id }
+output "catalogue_key" { value = local.catalogue_key }
+output "distribution_id" { value = aws_cloudfront_distribution.site.id }
+output "public_config" { value = local.public_config }
+output "user_pool_id" { value = aws_cognito_user_pool.admin.id }
+output "admin_group" { value = aws_cognito_user_group.admin.name }
+output "function_name" { value = aws_lambda_function.api.function_name }

@@ -1,0 +1,5 @@
+bucket       = "YOUR-PRIVATE-VERSIONED-TERRAFORM-STATE-BUCKET"
+key          = "churchill/s3-catalogue/experiment.tfstate"
+region       = "us-east-1"
+encrypt      = true
+use_lockfile = true
