@@ -2,6 +2,10 @@
 
 Ruby on Rails application for the Churchill Library.
 
+The standalone [S3 catalogue experiment](experiments/s3-catalogue/README.md)
+provides a static public site, authenticated TypeScript API, interchangeable S3
+and PostgreSQL adapters, and a local Docker Compose verification workflow.
+
 ## Hosting
 
 This application is hosted using Heroku and available at

@@ -1,0 +1,5 @@
+region                   = "us-east-1"
+environment              = "experiment"
+lambda_zip_path          = "../../experiments/s3-catalogue/dist/api.zip"
+snapshot_retention_days  = 90
+# alarm_topic_arn = "arn:aws:sns:us-east-1:123456789012:operations"

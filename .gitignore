@@ -37,3 +37,16 @@
 /app/assets/builds/*
 !/app/assets/builds/.keep
 .byebug_history
+
+# Standalone catalogue experiment and Terraform local artifacts.
+node_modules/
+experiments/s3-catalogue/dist/
+experiments/s3-catalogue/test-results/
+experiments/s3-catalogue/playwright-report/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+*.backend.hcl

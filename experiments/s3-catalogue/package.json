@@ -1,0 +1,17 @@
+{
+  "name": "churchill-s3-catalogue-experiment",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx src/server.ts",
+    "seed": "tsx scripts/seed.ts",
+    "test": "tsx --test --test-concurrency=1 test/*.test.ts",
+    "test:integration": "INTEGRATION_TESTS=1 tsx --test --test-concurrency=1 test/*.test.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": { "@aws-sdk/client-s3": "^3.0.0", "jose": "^6.0.0", "pg": "^8.0.0", "zod": "^4.0.0" },
+  "devDependencies": { "@playwright/test": "^1.0.0", "@types/aws-lambda": "^8.10.0", "@types/node": "^24.0.0", "@types/pg": "^8.0.0", "esbuild": "^0.25.0", "tsx": "^4.0.0", "typescript": "^5.9.0" }
+}
