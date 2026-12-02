@@ -9,6 +9,6 @@ experiment-seed:
 experiment-test:
 	cd $(EXPERIMENT) && npm ci --no-audit --no-fund && npm run build && npm test && npm run test:integration
 experiment-e2e:
-	cd $(EXPERIMENT) && npm run test:e2e
+	cd $(EXPERIMENT) && if [ -z "$$PLAYWRIGHT_CHROMIUM_EXECUTABLE" ]; then npx playwright install chromium; fi && npm run test:e2e
 experiment-down:
 	$(COMPOSE) down

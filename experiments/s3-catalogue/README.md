@@ -4,7 +4,11 @@ This standalone TypeScript experiment provides a public static catalogue and a p
 
 ## Run locally
 
-Requirements: Docker Compose and Node.js 24 or newer with npm. From the repository root:
+Requirements: Docker Compose and Node.js 24 or newer with npm. Host builds also
+need `zip`. On Linux, install Playwright's browser system libraries once with
+`cd experiments/s3-catalogue && npx playwright install --with-deps chromium`.
+The browser test target downloads Chromium automatically unless
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE` selects an existing installation. From the repository root:
 
 ```sh
 make experiment-up
