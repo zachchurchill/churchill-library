@@ -90,6 +90,7 @@ function signOut(reason = 'Signed out of the catalogue administrator.', explicit
     return;
   }
   discardReview();
+  etag = '';
   message(reason); render();
   const auth = config.auth;
   if (explicit && auth?.logoutEndpoint) {
@@ -217,8 +218,8 @@ function describeRecord(record: CatalogueRecord | undefined, snapshot: Catalogue
 }
 function listRevisionChanges(latest: Catalogue) {
   const changes = el('ul');
-  const kinds = { books: 'Book', collections: 'Collection', owners: 'Owner', authors: 'Author', genres: 'Genre' } as const;
-  for (const [key, label] of Object.entries(kinds) as [keyof typeof kinds, string][]) {
+  const kinds = [['books', 'Book'], ['collections', 'Collection'], ['owners', 'Owner'], ['authors', 'Author'], ['genres', 'Genre']] as const;
+  for (const [key, label] of kinds) {
     const previous = new Map<string, CatalogueRecord>(catalogue[key].map(record => [record.id, record]));
     const current = new Map<string, CatalogueRecord>(latest[key].map(record => [record.id, record]));
     for (const id of new Set([...previous.keys(), ...current.keys()])) {
@@ -382,7 +383,7 @@ function renderMetadataEditor() {
   form.append(field('Entry name', name), actions); panel.append(field('Entry type', kind), field('Entry to edit', picker), form);
   const entries = () => kind.value === 'owner' ? catalogue.owners : kind.value === 'author' ? catalogue.authors : catalogue.genres;
   function reset() {
-    const replacement = select('metadata-choice', entries(), 'Create a new entry'); picker.replaceChildren(...replacement.childNodes); name.value = ''; remove.hidden = true;
+    const replacement = select('metadata-choice', entries(), 'Create a new entry'); picker.replaceChildren(...replacement.childNodes); picker.value = ''; name.value = ''; remove.hidden = true;
   }
   kind.addEventListener('change', reset); picker.addEventListener('change', () => { name.value = entries().find(item => item.id === picker.value)?.name ?? ''; remove.hidden = !picker.value; }); reset();
   installSubmit(form, () => commit({ type: `${kind.value}.${picker.value ? 'update' : 'create'}`, entry: { id: picker.value || crypto.randomUUID(), name: name.value.trim() } } as Command));

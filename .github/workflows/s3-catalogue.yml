@@ -5,6 +5,9 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: s3-catalogue-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   experiment:
     runs-on: ubuntu-latest

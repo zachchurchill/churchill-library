@@ -185,6 +185,7 @@ test('administrator can create, rename and delete an author entry', async ({ pag
   const panel = page.getByRole('region', { name: 'Owners, authors & genres', exact: true });
   const name = `Browser author ${crypto.randomUUID().slice(0, 8)}`;
   await panel.getByLabel('Entry type', { exact: true }).selectOption('author');
+  await expect(panel.getByLabel('Entry to edit', { exact: true })).toHaveValue('');
   await panel.getByLabel('Entry name', { exact: true }).fill(name);
   await save(page, 'Save entry');
   await panel.getByLabel('Entry type', { exact: true }).selectOption('author');
