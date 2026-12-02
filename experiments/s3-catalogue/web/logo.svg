@@ -15,7 +15,7 @@
         stroke="#8C5E3C"
         stroke-width="2"
     />
-    
+
     <!-- Squirrel Tail -->
     <path
         d="M50 30
@@ -41,7 +41,7 @@
         r="2"
         fill="#000"
     />
-    
+
     <!-- Book -->
     <rect
         x="20"
@@ -59,7 +59,7 @@
         height="5"
         fill="#3E3128"
     />
-    
+
     <!-- Book Spine Lines -->
     <line
         x1="25"
@@ -78,4 +78,3 @@
         stroke-width="1"
     />
 </svg>
-
