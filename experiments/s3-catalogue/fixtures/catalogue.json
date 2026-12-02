@@ -1,0 +1,1021 @@
+{
+  "schemaVersion": 1,
+  "revision": "4eec749c-12f2-5814-b779-db2efa30ce2b",
+  "owners": [
+    {
+      "id": "3",
+      "name": "Courtney"
+    },
+    {
+      "id": "4",
+      "name": "Penelope"
+    },
+    {
+      "id": "2",
+      "name": "Zach"
+    }
+  ],
+  "authors": [
+    {
+      "id": "8",
+      "name": "Agatha Christie"
+    },
+    {
+      "id": "34",
+      "name": "Akira Toriyama"
+    },
+    {
+      "id": "7",
+      "name": "Angie Kim"
+    },
+    {
+      "id": "306",
+      "name": "Barbara Demick"
+    },
+    {
+      "id": "16",
+      "name": "Bram Stoker"
+    },
+    {
+      "id": "11",
+      "name": "Charles Whedbee"
+    },
+    {
+      "id": "15",
+      "name": "Christopher Golden"
+    },
+    {
+      "id": "12",
+      "name": "Cicero"
+    },
+    {
+      "id": "4",
+      "name": "Dr. Seuss"
+    },
+    {
+      "id": "100",
+      "name": "Grace Lin"
+    },
+    {
+      "id": "14",
+      "name": "Isabel Cañas"
+    },
+    {
+      "id": "199",
+      "name": "Janice Kim, Jeong Soo-Hyun"
+    },
+    {
+      "id": "18",
+      "name": "Jed Herne"
+    },
+    {
+      "id": "305",
+      "name": "Jennifer Saint"
+    },
+    {
+      "id": "298",
+      "name": "Jesse Appell"
+    },
+    {
+      "id": "397",
+      "name": "Jet Li"
+    },
+    {
+      "id": "67",
+      "name": "Jing Tsu"
+    },
+    {
+      "id": "303",
+      "name": "Johan Eklöf"
+    },
+    {
+      "id": "17",
+      "name": "Joshua Robinson"
+    },
+    {
+      "id": "364",
+      "name": "Jules Verne"
+    },
+    {
+      "id": "166",
+      "name": "Kazuki Takahashi"
+    },
+    {
+      "id": "300",
+      "name": "Language Simp"
+    },
+    {
+      "id": "6",
+      "name": "Margaret Atwood"
+    },
+    {
+      "id": "331",
+      "name": "Michael Booth"
+    },
+    {
+      "id": "13",
+      "name": "Obsopoeus"
+    },
+    {
+      "id": "9",
+      "name": "Oliver Roeder"
+    },
+    {
+      "id": "5",
+      "name": "Ray Bradbury"
+    },
+    {
+      "id": "3",
+      "name": "Rebecca Yarros"
+    },
+    {
+      "id": "10",
+      "name": "Sarah Rose"
+    },
+    {
+      "id": "134",
+      "name": "Seneca"
+    },
+    {
+      "id": "2",
+      "name": "Stephen King"
+    },
+    {
+      "id": "304",
+      "name": "Steven Levitt & Stephen Dubner"
+    },
+    {
+      "id": "302",
+      "name": "Thomas Foster"
+    },
+    {
+      "id": "301",
+      "name": "Tom Dunmore, Scott Murray"
+    },
+    {
+      "id": "398",
+      "name": "Wayne Hung Wong; Ed. Benson Tong"
+    },
+    {
+      "id": "265",
+      "name": "Yasuhisa Hara"
+    },
+    {
+      "id": "232",
+      "name": "Yu Hua"
+    },
+    {
+      "id": "430",
+      "name": "Yukinobu Tatsu"
+    }
+  ],
+  "genres": [
+    {
+      "id": "14",
+      "name": "Childrens"
+    },
+    {
+      "id": "16",
+      "name": "Dystopian"
+    },
+    {
+      "id": "12",
+      "name": "Fantasy"
+    },
+    {
+      "id": "19",
+      "name": "Fiction"
+    },
+    {
+      "id": "17",
+      "name": "Historical Fiction"
+    },
+    {
+      "id": "11",
+      "name": "Horror"
+    },
+    {
+      "id": "34",
+      "name": "Manga"
+    },
+    {
+      "id": "20",
+      "name": "Mystery"
+    },
+    {
+      "id": "67",
+      "name": "Mythology"
+    },
+    {
+      "id": "21",
+      "name": "Non-Fiction"
+    },
+    {
+      "id": "13",
+      "name": "Romance"
+    },
+    {
+      "id": "15",
+      "name": "Scifi"
+    },
+    {
+      "id": "18",
+      "name": "Young Adult"
+    }
+  ],
+  "books": [
+    {
+      "id": "3",
+      "title": "Fourth Wing (The Empyrean #1)",
+      "ownerId": "3",
+      "authorId": "3",
+      "genreIds": [
+        "12",
+        "13"
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Green Eggs & Ham",
+      "ownerId": "4",
+      "authorId": "4",
+      "genreIds": [
+        "14"
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Iron Flame (The Empyrean #2)",
+      "ownerId": "3",
+      "authorId": "3",
+      "genreIds": [
+        "12",
+        "13"
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Fahrenheit 451",
+      "ownerId": "2",
+      "authorId": "5",
+      "genreIds": [
+        "15"
+      ]
+    },
+    {
+      "id": "7",
+      "title": "The Handmaid's Tale",
+      "ownerId": "2",
+      "authorId": "6",
+      "genreIds": [
+        "16"
+      ]
+    },
+    {
+      "id": "8",
+      "title": "The Testaments",
+      "ownerId": "2",
+      "authorId": "6",
+      "genreIds": [
+        "16"
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Oryx And Crake",
+      "ownerId": "2",
+      "authorId": "6",
+      "genreIds": [
+        "15",
+        "16"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "The Year Of The Flood",
+      "ownerId": "2",
+      "authorId": "6",
+      "genreIds": [
+        "15",
+        "16"
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Maddaddam",
+      "ownerId": "2",
+      "authorId": "6",
+      "genreIds": [
+        "15",
+        "16"
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Alias Grace",
+      "ownerId": "2",
+      "authorId": "6",
+      "genreIds": [
+        "17"
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Happiness Falls",
+      "ownerId": "2",
+      "authorId": "7",
+      "genreIds": [
+        "18",
+        "19"
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Hallowe'en Party",
+      "ownerId": "2",
+      "authorId": "8",
+      "genreIds": [
+        "20"
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Misery",
+      "ownerId": "2",
+      "authorId": "2",
+      "genreIds": [
+        "11"
+      ]
+    },
+    {
+      "id": "16",
+      "title": "Seven Games: A Human History",
+      "ownerId": "2",
+      "authorId": "9",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "17",
+      "title": "For All The Tea In China: How England Stole The World's Favorite Drink And Changed History",
+      "ownerId": "2",
+      "authorId": "10",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "18",
+      "title": "Blackbeard's Cup And Stories Of The Outer Banks",
+      "ownerId": "2",
+      "authorId": "11",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "19",
+      "title": "How To Be A Friend: An Ancient Guide To True Friendship",
+      "ownerId": "2",
+      "authorId": "12",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "20",
+      "title": "How To Drink: A Classical Guide To The Art Of Imbibing",
+      "ownerId": "2",
+      "authorId": "13",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "21",
+      "title": "Vampires Of El Norte",
+      "ownerId": "2",
+      "authorId": "14",
+      "genreIds": [
+        "13",
+        "11"
+      ]
+    },
+    {
+      "id": "22",
+      "title": "All Hallows",
+      "ownerId": "2",
+      "authorId": "15",
+      "genreIds": [
+        "11"
+      ]
+    },
+    {
+      "id": "23",
+      "title": "Dracula",
+      "ownerId": "2",
+      "authorId": "16",
+      "genreIds": [
+        "11"
+      ]
+    },
+    {
+      "id": "24",
+      "title": "The Club: How The English Premier League Became The Wildest, Richest, Most Disruptive Force In Sports",
+      "ownerId": "2",
+      "authorId": "17",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "25",
+      "title": "The Thunder Heist",
+      "ownerId": "2",
+      "authorId": "18",
+      "genreIds": [
+        "15"
+      ]
+    },
+    {
+      "id": "26",
+      "title": "Fires Of The Dead",
+      "ownerId": "2",
+      "authorId": "18",
+      "genreIds": [
+        "15"
+      ]
+    },
+    {
+      "id": "34",
+      "title": "You Like It Darker: Stories",
+      "ownerId": "2",
+      "authorId": "2",
+      "genreIds": [
+        "11"
+      ]
+    },
+    {
+      "id": "67",
+      "title": "Across The Broken Stars",
+      "ownerId": "2",
+      "authorId": "18",
+      "genreIds": [
+        "12"
+      ]
+    },
+    {
+      "id": "100",
+      "title": "Dragonball 3 In 1: 1, 2, 3",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "133",
+      "title": "Kingdom Of Characters: The Language Revolution That Made China Modern",
+      "ownerId": "2",
+      "authorId": "67",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "166",
+      "title": "Dragonball 3 In 1: 4, 5, 6",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "199",
+      "title": "Dragonball 3 In 1: 7, 8, 9",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "232",
+      "title": "Dragonball 3 In 1: 10, 11, 12",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "265",
+      "title": "Dragonball 3 In 1: 13, 14, 15",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "298",
+      "title": "Dragonball 3 In 1: 16, 17, 18",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "299",
+      "title": "Chinese Menu: The History, Myths, And Legends Behind Your Favorite Foods",
+      "ownerId": "2",
+      "authorId": "100",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "331",
+      "title": "Dragonball 3 In 1: 19, 20, 21",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "364",
+      "title": "How To Keep Your Cool: An Ancient Guide To Anger Management",
+      "ownerId": "2",
+      "authorId": "134",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "397",
+      "title": "Dragonball 3 In 1: 22, 23, 24",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "430",
+      "title": "Onyx Storm (The Empyrean #3)",
+      "ownerId": "3",
+      "authorId": "3",
+      "genreIds": [
+        "12",
+        "13"
+      ]
+    },
+    {
+      "id": "463",
+      "title": "Dragonball 3 In 1: 25, 26, 27",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "496",
+      "title": "Dragonball 3 In 1: 28, 29, 30",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "529",
+      "title": "Dragonball 3 In 1: 31, 32, 33",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "562",
+      "title": "Dragonball 3 In 1: 34, 35, 36",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "563",
+      "title": "Dragonball 3 In 1: 37, 38, 39",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "595",
+      "title": "Dragonball 3 In 1: 40, 41, 42",
+      "ownerId": "2",
+      "authorId": "34",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "628",
+      "title": "The Hacienda",
+      "ownerId": "2",
+      "authorId": "14",
+      "genreIds": [
+        "11",
+        "13"
+      ]
+    },
+    {
+      "id": "661",
+      "title": "Kingdom Of Dragons",
+      "ownerId": "2",
+      "authorId": "18",
+      "genreIds": [
+        "12"
+      ]
+    },
+    {
+      "id": "694",
+      "title": "Yu Gi Oh! 3 In 1: 1, 2, 3",
+      "ownerId": "2",
+      "authorId": "166",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "727",
+      "title": "Yu Gi Oh! 3 In 1: 4, 5, 6",
+      "ownerId": "2",
+      "authorId": "166",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "728",
+      "title": "Learn To Play Go, Vol. 1 A Master's Guide To The Ultimate Game",
+      "ownerId": "2",
+      "authorId": "199",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "760",
+      "title": "Yu Gi Oh! 3 In 1: 7, 8, 9",
+      "ownerId": "2",
+      "authorId": "166",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "793",
+      "title": "China In Ten Words",
+      "ownerId": "2",
+      "authorId": "232",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "826",
+      "title": "Kingdom: 3",
+      "ownerId": "2",
+      "authorId": "265",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "827",
+      "title": "Kingdom: 1",
+      "ownerId": "2",
+      "authorId": "265",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "828",
+      "title": "Kingdom: 2",
+      "ownerId": "2",
+      "authorId": "265",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "859",
+      "title": "Kingdom: 4",
+      "ownerId": "2",
+      "authorId": "265",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "860",
+      "title": "Kingdom: 6",
+      "ownerId": "2",
+      "authorId": "265",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "861",
+      "title": "Kingdom: 5",
+      "ownerId": "2",
+      "authorId": "265",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "862",
+      "title": "This Was Funnier In China: An American Comedian's Cross Cultural Journey",
+      "ownerId": "2",
+      "authorId": "298",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "863",
+      "title": "Learn To Play Go, Vol. 2 The Way Of The Moving Horse",
+      "ownerId": "2",
+      "authorId": "199",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "864",
+      "title": "The Hyperpolyglot Handbook: A Gigachad's Guide To Language Learning",
+      "ownerId": "2",
+      "authorId": "300",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "865",
+      "title": "Soccer For Dummies",
+      "ownerId": "2",
+      "authorId": "301",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "866",
+      "title": "How To Read Literature Like A Professor",
+      "ownerId": "2",
+      "authorId": "302",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "867",
+      "title": "The Darkness Manifesto",
+      "ownerId": "2",
+      "authorId": "303",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "868",
+      "title": "Freakonomics",
+      "ownerId": "2",
+      "authorId": "304",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "869",
+      "title": "Ariadne",
+      "ownerId": "2",
+      "authorId": "305",
+      "genreIds": [
+        "12",
+        "67"
+      ]
+    },
+    {
+      "id": "870",
+      "title": "Kingdom: 7",
+      "ownerId": "2",
+      "authorId": "265",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "871",
+      "title": "Eat The Buddha: Life And Death In A Tibetan Town",
+      "ownerId": "2",
+      "authorId": "306",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "892",
+      "title": "Three Tigers, One Mountain: A Journey Through The Bitter History And Current Conflicts Of China, Korea, And Japan",
+      "ownerId": "2",
+      "authorId": "331",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "925",
+      "title": "Around The World In Eighty Days",
+      "ownerId": "2",
+      "authorId": "364",
+      "genreIds": [
+        "19"
+      ]
+    },
+    {
+      "id": "958",
+      "title": "Beyond Life And Death: The Way Of True Freedom",
+      "ownerId": "2",
+      "authorId": "397",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "959",
+      "title": "Kingdom: 8",
+      "ownerId": "2",
+      "authorId": "265",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "960",
+      "title": "American Paper Son: A Chinese Immigrant In The Midwest",
+      "ownerId": "2",
+      "authorId": "398",
+      "genreIds": [
+        "21"
+      ]
+    },
+    {
+      "id": "961",
+      "title": "Kingdom: 9",
+      "ownerId": "2",
+      "authorId": "265",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "991",
+      "title": "Dandadan: 1",
+      "ownerId": "2",
+      "authorId": "430",
+      "genreIds": [
+        "34"
+      ]
+    },
+    {
+      "id": "992",
+      "title": "Kingdom: 10",
+      "ownerId": "2",
+      "authorId": "265",
+      "genreIds": [
+        "34"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "1",
+      "title": "2026 Reading Log",
+      "description": "Here's what I've read during 2026!",
+      "ownerId": "2",
+      "bookIds": [
+        "826",
+        "827",
+        "828",
+        "860",
+        "859",
+        "861",
+        "862",
+        "863",
+        "870",
+        "871",
+        "892",
+        "925",
+        "958",
+        "959",
+        "960",
+        "961",
+        "991",
+        "992"
+      ]
+    },
+    {
+      "id": "2",
+      "title": "2025 Reading Log",
+      "description": "Here's everything I've read in 2025!",
+      "ownerId": "2",
+      "bookIds": [
+        "298",
+        "299",
+        "331",
+        "430",
+        "364",
+        "397",
+        "463",
+        "496",
+        "529",
+        "562",
+        "563",
+        "595",
+        "628",
+        "661",
+        "728",
+        "793",
+        "694",
+        "727",
+        "760",
+        "864"
+      ]
+    },
+    {
+      "id": "3",
+      "title": "2024 Reading Log",
+      "description": "Here's everything I've read in 2024!",
+      "ownerId": "2",
+      "bookIds": [
+        "16",
+        "17",
+        "18",
+        "20",
+        "21",
+        "22",
+        "24",
+        "25",
+        "34",
+        "19",
+        "100",
+        "133",
+        "166",
+        "199",
+        "232",
+        "265",
+        "5",
+        "67"
+      ]
+    },
+    {
+      "id": "4",
+      "title": "2023 Reading Log",
+      "description": "Here's everything I've read in 2023!",
+      "ownerId": "2",
+      "bookIds": [
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "15",
+        "23",
+        "26",
+        "3",
+        "14",
+        "865",
+        "866",
+        "867",
+        "868",
+        "869"
+      ]
+    }
+  ]
+}
